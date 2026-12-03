@@ -87,6 +87,7 @@ export default function CheckoutPage() {
       ...current,
       [key]: value,
     }))
+    setError(null)
   }
 
   function closeStockDrawer() {
@@ -151,7 +152,12 @@ export default function CheckoutPage() {
   )
 
   async function handlePay() {
-    if (!isComplete || submitting) return
+    if (submitting) return
+    if (!isComplete) {
+      setError("Please complete your email, name, WhatsApp number, city, delivery address and country before placing your order.")
+      setErrorCode("VALIDATION_ERROR")
+      return
+    }
 
     setSubmitting(true)
     setError(null)
@@ -584,10 +590,8 @@ export default function CheckoutPage() {
                 fontSize: 15,
                 fontWeight: 700,
               }}
-              disabled={
-                !isComplete ||
-                submitting
-              }
+              disabled={submitting}
+              aria-disabled={submitting}
               onClick={handlePay}
             >
               {submitting
